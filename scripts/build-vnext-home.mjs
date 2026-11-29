@@ -20,7 +20,7 @@ const content = {
     methods: '查看量測條件、操作展示或下載可重跑的原始資料。',
     evidenceLinks: ['Benchmark', '原始資料與方法'],
     labTitle: 'Quantquer Labs',
-    labLinks: ['GPU 排程互動展示', 'Paper Evidence 開源工具', '光子網路數值模型'],
+    labLinks: ['GPU 排程互動展示', 'Paper Evidence 開源工具', '藍牙 RX 封包分析器', '光子網路數值模型'],
     proof: '查看證據',
     engagements: '開始合作',
     engagementRows: [
@@ -58,7 +58,7 @@ const content = {
     methods: 'Read the test methods, run a demo or download the data to reproduce a result.',
     evidenceLinks: ['Benchmarks', 'Data and methods'],
     labTitle: 'Quantquer Labs',
-    labLinks: ['GPU scheduling demo', 'Paper Evidence open-source tool', 'Photonic mesh model'],
+    labLinks: ['GPU scheduling demo', 'Paper Evidence open-source tool', 'Bluetooth RX packet analyzer', 'Photonic mesh model'],
     proof: 'View evidence',
     engagements: 'Start an engagement',
     engagementRows: [
@@ -224,6 +224,7 @@ function homeBlocks(locale) {
   const labExamples = [
     '/labs/interactive/' + (en ? '?lang=en' : '') + '#gpu-orchestration',
     local('/labs/projects/') + '#project-paper-evidence',
+    local('/labs/projects/') + '#project-bluetooth-bmd-analysis',
     '/labs/evidence/photonics/' + (en ? '?lang=en' : ''),
   ];
   const cardArtSizes = '(max-width: 760px) 72vw, (max-width: 1180px) 35vw, 416px';

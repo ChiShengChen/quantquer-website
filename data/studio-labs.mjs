@@ -35,6 +35,18 @@ export const labProjects = [
     repo: 'https://github.com/ChiShengChen/paper-evidence', demo: '/labs/evidence/research/', legacy: true, offer: offer.science,
   },
   {
+    id: 'bluetooth-bmd-analysis', category: 'compute', maturity: 'open', name: ['藍牙 RX 封包分析器（bt-analyzer）', 'bt-analyzer — Bluetooth RX Packet Analyzer'],
+    purpose: ['在本機分析 Bluetooth HCI 接收封包，檢視流量與有效載荷，並可選擇將 PDM 音訊解碼為波形。', 'Inspect Bluetooth HCI receive traffic and payloads locally, with optional PDM audio decoding for waveform analysis.'],
+    architecture: ['btsnoop、PacketLogger 或 pcap／pcapng → HCI 協定解析 → 封包檢視與流量圖表', 'btsnoop, PacketLogger, or pcap/pcapng → HCI protocol decoding → packet inspection and traffic charts'],
+    evidence: ['採 MIT 授權，內附可離線操作的合成封包紀錄，並提供桌面介面截圖。', 'MIT-licensed source, a synthetic capture for offline use, and screenshots of the desktop interface.'],
+    repo: 'https://github.com/ChiShengChen/bluetooth_bmd_analysis',
+    notes: [
+      'https://github.com/ChiShengChen/bluetooth_bmd_analysis/blob/main/README.zh-TW.md',
+      'https://github.com/ChiShengChen/bluetooth_bmd_analysis/blob/main/README.md',
+    ],
+    offer: offer.edge,
+  },
+  {
     id: 'tokenbench', category: 'reliability', maturity: 'public', name: 'TokenBench',
     purpose: ['以同一批任務比較 AI 工具的 token 用量與呼叫紀錄。', 'Compare token usage and call traces for AI tools on the same tasks.'],
     architecture: ['測試任務 → 執行紀錄 → 用量摘要', 'Task fixtures → execution traces → usage summaries'],
