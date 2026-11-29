@@ -446,6 +446,7 @@ try {
       (document.getElementById('featured').compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING) &&
       (section.compareDocumentPosition(document.getElementById('core-solutions')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await showreel.locator('video').count(), 0);
+    assert.equal(await showreel.locator('.showreel-actions .btn-primary').getAttribute('href'), language === 'en' ? '/en/contact/' : '/contact/');
     await showreel.locator('[data-showreel-play]').press('Enter');
     const movie = showreel.locator('video');
     await movie.waitFor({ state: 'visible' });
@@ -453,7 +454,9 @@ try {
     assert.equal(await movie.locator('track[default]').getAttribute('srclang'), language);
     assert.ok(await movie.evaluate(video => video.controls && video.playsInline));
     await page.waitForFunction(() => document.querySelector('#showreel video').readyState >= 2);
-    assert.ok(await movie.evaluate(video => Math.abs(video.duration - 39) <= .1));
+    assert.ok(await movie.evaluate(video => Math.abs(video.duration - 30) <= .1));
+    await page.waitForFunction(() => [...document.querySelector('#showreel video').textTracks].some(track =>
+      track.mode === 'showing' && track.cues?.length === 5 && track.cues[0].line === 4));
     await movie.evaluate(video => video.pause());
     assert.equal(await movie.evaluate(video => video.paused), true);
   }

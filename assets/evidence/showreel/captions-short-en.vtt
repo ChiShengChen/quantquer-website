@@ -1,19 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.000
-Quantquer engineering showcase.
+00:00:00.000 --> 00:00:04.000 line:4% align:center
+MI-GAN inpainting on a desktop CPU.
 
-00:00:02.000 --> 00:00:06.000
-Recorded MI-GAN output on desktop CPU.
+00:00:04.000 --> 00:00:11.000 line:4% align:center
+Recorded run. GPU B starts after GPU A finishes.
 
-00:00:06.000 --> 00:00:09.000
-Public workcell design demo with a sample layout.
+00:00:11.000 --> 00:00:13.000 line:4% align:center
+Concept demo. The direct route fails clearance.
 
-00:00:09.000 --> 00:00:14.000
-Recorded single-GPU execution.
+00:00:13.000 --> 00:00:17.000 line:4% align:center
+Concept demo. The detour clears the obstacle.
 
-00:00:14.000 --> 00:00:17.000
-Photonic mesh fault simulation.
-
-00:00:17.000 --> 00:00:20.000
-Discuss your project at quantquer.com.
+00:00:17.000 --> 00:00:20.000 line:4% align:center
+Bring a model, device or dataset to your first discussion.

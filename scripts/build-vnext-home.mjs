@@ -11,7 +11,7 @@ const content = {
     eyebrow: studioBrand.technicalTagline,
     trust: ['已交付工程', '研究發表', '開源工具'],
     showreel: '工程成果短片',
-    showreelSummary: '39 秒看影像修補、工作站設計、GPU 排程、光子模擬與科研查核。',
+    showreelSummary: '影像修補前後、GPU 實跑回放與工作站配置對照。',
     showreelPlay: '播放',
     showreelOpen: '開啟影片檔',
     showreelPDF: '下載公司技術能力簡介（PDF）',
@@ -49,7 +49,7 @@ const content = {
     primary: 'Discuss your project', secondary: 'Explore engineering work',
     trust: ['Engineering delivery', 'Publications', 'Open-source tools'],
     showreel: 'Engineering showreel',
-    showreelSummary: 'See image restoration, workcell design, GPU scheduling, photonic simulation and research verification in 39 seconds.',
+    showreelSummary: 'Image restoration, a recorded GPU run, and a workcell layout demo.',
     showreelPlay: 'Play',
     showreelOpen: 'Open the video file',
     showreelPDF: 'Download the capabilities statement (PDF)',
@@ -194,21 +194,22 @@ function homeBlocks(locale) {
   </div>
 </section>`;
   const showreel = `<section class="site-showreel axis-divider" id="showreel" aria-labelledby="showreel-title">
-  <div class="wrap topic-row">
-    <div>
+  <div class="wrap showreel-layout">
+    <div class="showreel-copy">
       <h2 id="showreel-title">${copy.showreel}</h2>
       <p class="topic-lead">${copy.showreelSummary}</p>
-      <div class="entry-links">
-        <a class="text-link" href="/downloads/quantquer-capabilities-${locale}.pdf" download data-analytics="capability_pdf_downloaded">${copy.showreelPDF}</a>
-      </div>
     </div>
     <div class="showreel-frame">
-      <button type="button" data-showreel-play aria-label="${copy.showreelPlay} · 0:39 ${copy.showreel}">
+      <button type="button" data-showreel-play aria-label="${copy.showreelPlay} · 0:30 ${copy.showreel}">
         <img src="/assets/evidence/showreel/poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
-        <span>${copy.showreelPlay} · 0:39</span>
+        <span>${copy.showreelPlay} · 0:30</span>
       </button>
       <a class="text-link showreel-fallback" href="/assets/evidence/showreel/quantquer-technical-showreel.mp4">${copy.showreelOpen}</a>
       <noscript><a class="text-link" href="/assets/evidence/showreel/quantquer-technical-showreel.mp4">${copy.showreelOpen}</a></noscript>
+    </div>
+    <div class="entry-links showreel-actions">
+      <a class="btn btn-primary" href="${local('/contact/')}" data-analytics="contact_cta_clicked">${copy.primary}</a>
+      <a class="text-link" href="/downloads/quantquer-capabilities-${locale}.pdf" download data-analytics="capability_pdf_downloaded">${copy.showreelPDF}</a>
     </div>
   </div>
 </section>`;
