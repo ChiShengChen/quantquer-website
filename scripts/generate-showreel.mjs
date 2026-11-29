@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { writeShowreelMusic } from './showreel-music.mjs';
 
 const { values } = parseArgs({ options: {
   browser: { type: 'string', default: '/usr/bin/google-chrome' },
@@ -198,6 +199,12 @@ function assemble(clips, destination) {
   ffmpeg('-f', 'concat', '-safe', '0', '-i', list, '-map_metadata', '-1', '-c', 'copy', '-movflags', '+faststart', destination);
 }
 
+function addMusic(picture, soundtrack, settings, output) {
+  ffmpeg('-i', picture, '-i', soundtrack, '-map', '0:v:0', '-map', '1:a:0', '-map_metadata', '-1', ...settings, output);
+}
+
+const mp4Settings = ['-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'];
+
 let browser;
 try {
   browser = await puppeteer.launch({ executablePath: values.browser, headless: true,
@@ -221,9 +228,13 @@ try {
   const webm = join(scratch, 'quantquer-technical-showreel.webm');
   const poster = join(scratch, 'poster.webp');
   const short = join(scratch, 'quantquer-technical-showreel-short.mp4');
-  assemble(clips, mp4);
-  ffmpeg('-i', mp4, '-an', '-map_metadata', '-1', '-c:v', 'libvpx-vp9', '-deadline', 'good', '-cpu-used', '5',
-    '-threads', '2', '-crf', '32', '-b:v', '0', webm);
+  const picture = join(scratch, 'showreel-picture.mp4');
+  const soundtrack = join(scratch, 'showreel-music.wav');
+  assemble(clips, picture);
+  writeShowreelMusic(soundtrack, scenes.map(scene => scene.duration));
+  addMusic(picture, soundtrack, mp4Settings, mp4);
+  addMusic(picture, soundtrack, ['-c:v', 'libvpx-vp9', '-deadline', 'good', '-cpu-used', '5',
+    '-threads', '2', '-crf', '32', '-b:v', '0', '-c:a', 'libopus', '-b:a', '96k'], webm);
   ffmpeg('-i', join(scratch, 'scene-0.png'), '-frames:v', '1', '-vf', 'scale=1280:720', '-c:v', 'libwebp', '-quality', '83', poster);
   const shortTimeline = [4, 7, 2, 4, 3].map((duration, scene) => ({ ...scenes[scene], duration, scene }));
   const shortClips = shortTimeline.map(({ scene, duration }, shortIndex) => {
@@ -231,7 +242,11 @@ try {
     ffmpeg('-i', clips[scene], '-t', String(duration), ...videoSettings, clip);
     return clip;
   });
-  assemble(shortClips, short);
+  const shortPicture = join(scratch, 'short-picture.mp4');
+  const shortMusic = join(scratch, 'short-music.wav');
+  assemble(shortClips, shortPicture);
+  writeShowreelMusic(shortMusic, shortTimeline.map(scene => scene.duration));
+  addMusic(shortPicture, shortMusic, mp4Settings, short);
   mkdirSync(destination, { recursive: true });
   for (const name of ['quantquer-technical-showreel.mp4', 'quantquer-technical-showreel.webm', 'quantquer-technical-showreel-short.mp4', 'poster.webp']) {
     copyFileSync(join(scratch, name), join(destination, name));
